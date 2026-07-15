@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quito Coffee Roasters | Tostadería Artesanal</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <header>
+        <div class="header-container">
+            <h1 class="logo">☕ Quito Coffee Roasters</h1>
+            <nav aria-label="Navegación principal">
+                <ul>
+                    <li><a href="#hero">Inicio</a></li>
+                    <li><a href="#catalogo">Catálogo</a></li>
+                    <li><a href="#pedido">Pedido</a></li>
+                    <li><a href="#contacto">Contacto</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section id="hero" aria-labelledby="hero-title">
+            <div class="hero-content">
+                <h2 id="hero-title">Café de especialidad tostado en el Centro Histórico</h2>
+                <p class="hero-subtitle">Descubre sabores únicos con envíos a todo Quito.</p>
+
+                <div class="widgets-container">
+                    <div id="frase-widget" class="widget" aria-live="polite">
+                        <h3>Inspiración del Día</h3>
+                        <div class="frase-contenedor">
+                            <p class="frase-texto">"El buen café es un placer; el café excelente es un arte. ¡Que tengas un día lleno de energía, aroma y éxito!" ☕✨</p>
+                        </div>
+                    </div>
+
+                    <div id="clima-widget" class="widget" aria-live="polite">
+                        <h3>Clima en Quito</h3>
+                        <div id="clima-contenido">
+                            <p class="loading">Cargando pronóstico...</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="catalogo" aria-labelledby="catalogo-title">
+            <h2 id="catalogo-title">Nuestro Catálogo & Combos</h2>
+
+            <div class="filtros-container">
+                <input type="text" id="buscador" placeholder="Buscar café por nombre..." aria-label="Buscar café">
+                <select id="filtro-origen" aria-label="Filtrar por origen del café">
+                    <option value="todos">Todos los orígenes / Categorías</option>
+                    <option value="Ecuador">Ecuador</option>
+                    <option value="Colombia">Colombia</option>
+                    <option value="Brasil">Brasil</option>
+                    <option value="Etiopía">Etiopía</option>
+                    <option value="Combos">Combos Especiales</option>
+                </select>
+            </div>
+
+            <div id="productos-grid" class="grid-productos" aria-live="polite">
+                <article class="tarjeta-cafe" data-id="cafe-negro" data-nombre="Café Negro de Especialidad" data-precio="3.50" data-origen="Ecuador">
+                    <div class="cafe-imagen-placeholder">☕</div>
+                    <div class="cafe-info">
+                        <span class="cafe-origen">Ecuador</span>
+                        <h3 class="cafe-nombre">Café Negro de Especialidad</h3>
+                        <p class="cafe-notas">Un espresso clásico americano balanceado, con cuerpo sedoso y notas dulces a panela y chocolate amargo de Loja.</p>
+                        <p class="cafe-precio">$3.50</p>
+                        <button class="btn-primario btn-agregar" data-id="cafe-negro" data-nombre="Café Negro de Especialidad" data-precio="3.50">Agregar al pedido</button>
+                    </div>
+                </article>
+
+                <article class="tarjeta-cafe" data-id="combo-desayuno" data-nombre="Combo Desayuno Roasters" data-precio="6.50" data-origen="Combos">
+                    <div class="cafe-imagen-placeholder">🥐☕</div>
+                    <div class="cafe-info">
+                        <span class="cafe-origen">Combos</span>
+                        <h3 class="cafe-nombre">Combo Desayuno Roasters</h3>
+                        <p class="cafe-notas">Incluye: 1 Americano Mediano + 1 Croissant de mantequilla recién horneado. El balance ideal para iniciar tus mañanas.</p>
+                        <p class="cafe-precio">$6.50</p>
+                        <button class="btn-primario btn-agregar" data-id="combo-desayuno" data-nombre="Combo Desayuno Roasters" data-precio="6.50">Agregar al pedido</button>
+                    </div>
+                </article>
+
+                <article class="tarjeta-cafe" data-id="combo-prensa" data-nombre="Combo Prensa Francesa" data-precio="12.00" data-origen="Combos">
+                    <div class="cafe-imagen-placeholder">🏺🛍️</div>
+                    <div class="cafe-info">
+                        <span class="cafe-origen">Combos</span>
+                        <h3 class="cafe-nombre">Combo Prensa Francesa</h3>
+                        <p class="cafe-notas">Incluye: 250g de café molido de especialidad + una mini prensa de émbolo manual para disfrutar el mejor cuerpo en casa.</p>
+                        <p class="cafe-precio">$12.00</p>
+                        <button class="btn-primario btn-agregar" data-id="combo-prensa" data-nombre="Combo Prensa Francesa" data-precio="12.00">Agregar al pedido</button>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <section id="calculadora" aria-labelledby="calculadora-title">
+            <h2 id="calculadora-title">Tu Pedido y Envío</h2>
+
+            <div class="calculadora-container">
+                <div class="carrito-detalle">
+                    <h3>Carrito de Compras</h3>
+                    <ul id="lista-carrito" class="lista-carrito" aria-live="polite">
+                        <li class="carrito-vacio">Aún no has agregado cafés a tu pedido.</li>
+                    </ul>
+                </div>
+
+                <div class="calculo-valores">
+                    <h3>Resumen de Compra</h3>
+
+                    <div class="control-grupo">
+                        <label for="select-zona">Zona de Entrega en Quito:</label>
+                        <select id="select-zona">
+                            <option value="">Selecciona tu zona...</option>
+                            <option value="Centro">Centro ($1.80)</option>
+                            <option value="Norte">Norte ($2.50)</option>
+                            <option value="Sur">Sur ($3.00)</option>
+                            <option value="Valles">Valles ($3.50)</option>
+                        </select>
+                    </div>
+
+                    <div class="totales">
+                        <p>Subtotal: <span id="subtotal">$0.00</span></p>
+                        <p>Envío: <span id="envio">$0.00</span></p>
+                        <hr>
+                        <p class="total-destacado">Total: <span id="total">$0.00</span></p>
+                    </div>
+
+                    <div class="conversor">
+                        <button id="btn-convertir" class="btn-secundario">Pagar en EUR (€)</button>
+                        <p id="total-convertido" class="total-eur" aria-live="polite"></p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="contacto" aria-labelledby="contacto-title">
+            <h2 id="contacto-title">Contáctanos / Completar Datos</h2>
+            <form id="formulario-contacto" novalidate>
+                <div class="form-group">
+                    <label for="nombre">Nombre Completo:</label>
+                    <input type="text" id="nombre" name="nombre" required>
+                    <span class="error-mensaje" id="error-nombre"></span>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Correo Electrónico:</label>
+                    <input type="email" id="email" name="email" required>
+                    <span class="error-mensaje" id="error-email"></span>
+                </div>
+
+                <div class="form-group">
+                    <label for="telefono">Teléfono:</label>
+                    <input type="tel" id="telefono" name="telefono" required>
+                    <span class="error-mensaje" id="error-telefono"></span>
+                </div>
+
+                <div class="form-group">
+                    <label for="mensaje">Detalles Adicionales de Entrega:</label>
+                    <textarea id="mensaje" name="mensaje" rows="4" required placeholder="Escribe aquí tu dirección exacta o preferencias..."></textarea>
+                    <span class="error-mensaje" id="error-mensaje-texto"></span>
+                </div>
+
+                <button type="submit" class="btn-primario">Confirmar y Enviar por WhatsApp</button>
+                <div id="feedback-formulario" class="feedback-mensaje" aria-live="polite"></div>
+            </form>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-container">
+            <div class="footer-info">
+                <h3>Quito Coffee Roasters</h3>
+                <p>📍 Centro Histórico, Quito, Ecuador</p>
+                <p>📞 +593 999 999 999</p>
+                <p>🕒 Lunes a Sábado: 08:00 - 19:00</p>
+            </div>
+            <div class="footer-social">
+                <a href="#" aria-label="Facebook"><i class="fab fa-facebook"></i></a>
+                <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                <a href="#" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+            </div>
+            <div class="footer-credits">
+                <p>&copy; 2026 Quito Coffee Roasters. Desarrollado con ❤️ y IA.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script type="module" src="main.js"></script>
+</body>
+</html>
